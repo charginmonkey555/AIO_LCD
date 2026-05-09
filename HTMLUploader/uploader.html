@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AIO LCD Uploader</title>
+    <style>
+        body {
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .box {
+            background: #1a1a1a;
+            padding: 40px;
+            width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        input[type=file] {
+            margin: 20px 0;
+        }
+        button {
+            background: #4a90e2;
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357ab8;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>AIO LCD Uploader</h2>
+    <input type="file" id="fileInput">
+    <br>
+    <button onclick="upload()">Upload</button>
+    <div id="status"></div>
+</div>
+
+<script>
+function upload() {
+    const file = document.getElementById("fileInput").files[0];
+    if (!file) {
+        document.getElementById("status").innerText = "No file selected.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    fetch("http://AIOPI.local/upload", {
+        method: "POST",
+        body: formData
+    })
+    .then(() => {
+        document.getElementById("status").innerText = "Uploaded successfully!";
+    })
+    .catch(() => {
+        document.getElementById("status").innerText = "Upload failed.";
+    });
+}
+</script>
+
+</body>
+</html>
